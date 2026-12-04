@@ -34,9 +34,13 @@ Rather than focusing purely on raw model accuracy, this pipeline prioritizes:
 
 • Domain Feature Engineering:
 	• heat_wind_stress: Captures the compounding physical strain of extreme ambient heat combined with high wind gusts on overhead distribution hardware.
+	
 	• is_aging_overloaded: Flags transformers older than 25 years operating above 85% load capacity,a primary indicator of accelerated insulation degradation.
+	
 • Automated Data Quality Gate: Uses PySpark validation checks to halt pipeline execution if critical null values remain prior to model training.
+
 • Experiment Tracking with MLflow: Logs hyperparameters (max_depth, class_weight), evaluation metrics (Recall, Precision), and serialized scikit-learn artifacts for reproducible model governance.
+
 • Operational BI Readiness: The Gold Delta table connects directly to Databricks SQL to power regional risk dashboards for field maintenance prioritization.
 
 **Tech Stack**
