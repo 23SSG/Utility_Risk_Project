@@ -24,8 +24,11 @@ Rather than focusing purely on raw model accuracy, this pipeline prioritizes:
 **Project Structure**
 
 • 01_Bronze_Ingest.py — Generates 10,000+ simulated transformer and weather records with realistic data quality issues (missing wind gust readings, duplicate asset IDs, and out-of-range load percentages) and persists them to a raw Bronze Delta table.
+
 • 02_Silver_Clean_Join.py — Cleans raw logs in PySpark by deduplicating asset IDs, imputing missing wind values with the median, capping sensor anomalies (load_pct > 100%), and enforcing an automated assertion check before writing to the Silver Delta table.
+
 • 03_Gold_Features_ML.py — Engineers domain-specific interaction features (heat_wind_stress and is_aging_overloaded), writes the analytics-ready Gold Delta table, trains a Random Forest risk classifier, and logs parameters, metrics, and model artifacts to MLflow.
+
 
 **Key Features & Engineering Highlights**
 
